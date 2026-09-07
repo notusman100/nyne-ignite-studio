@@ -23,7 +23,7 @@ export const Route = createFileRoute("/portfolio")({
       },
     ],
   }),
-  component: Portfolio;
+  component: Portfolio,
 });
 
 function Portfolio() {
