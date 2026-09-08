@@ -21,7 +21,7 @@ function FloatingForms() {
   });
 
   return (
-    <group ref={group} position={[0.35, 0, 0]}>
+    <group ref={group} position={[0.25, 0, 0]} scale={1.55}>
       <mesh position={[0.55, 0.55, 0]} scale={1.15}>
         <sphereGeometry args={[1, 96, 96]} />
         <meshPhysicalMaterial
@@ -75,7 +75,7 @@ function FloatingForms() {
 export default function HeroScene3D() {
   return (
     <div className="h-full w-full" aria-hidden="true">
-      <Canvas camera={{ position: [0, 0, 5.4], fov: 42 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+      <Canvas camera={{ position: [0, 0, 4.8], fov: 42 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
         <ambientLight intensity={1.15} />
         <directionalLight position={[4, 5, 5]} intensity={4.5} color="#e8e4ff" />
         <pointLight position={[-3, -1, 3]} intensity={9} color="#6c4dff" />

@@ -144,7 +144,7 @@ const paths = [
 
 function TwoPaths() {
   const [active, setActive] = useState<"brands" | "agencies">("brands");
-  const current = paths.find((p) => p.key === active)!;
+  const current = paths.find((p) => p.key === active) ?? paths[0];
 
   return (
     <Section>
