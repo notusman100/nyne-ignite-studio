@@ -29,6 +29,8 @@ export const Route = createFileRoute("/contact")({
         property: "og:description",
         content: "Book a call, message us on WhatsApp, or send your brief to the Nyne Inc team.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Contact,

@@ -21,6 +21,8 @@ export const Route = createFileRoute("/services")({
         content:
           "Video editing, design, strategy and automation. Direct for brands, white-label for agencies.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Services,
