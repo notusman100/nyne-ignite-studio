@@ -43,8 +43,8 @@
   --color-lilac: var(--lilac);
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -108,7 +108,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
   }
 
   ::selection {
@@ -194,6 +194,20 @@
   }
 }
 
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) rotate(8deg);
+  }
+}
+
+@utility animate-ambient-drift {
+  animation: ambient-drift 13s ease-in-out infinite;
+}
+
 @utility animate-float-slow {
   animation: float-slow 9s ease-in-out infinite;
 }
@@ -203,5 +217,10 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .animate-ambient-drift,
+  .animate-float-slow {
+    animation: none;
   }
 }
