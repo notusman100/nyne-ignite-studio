@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { lazy, Suspense, useState } from "react";
+import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   Clapperboard,
@@ -21,18 +21,19 @@ import { Section, SectionHeading } from "@/components/site/SectionHeading";
 import { ActionRow, BookCallButton, WhatsAppButton, GetInTouchButton } from "@/components/site/Actions";
 import { CtaSection } from "@/components/site/CtaSection";
 import { FAQS, PORTFOLIO, SERVICES, STATS, TESTIMONIALS } from "@/lib/site";
-import heroOrb from "@/assets/hero-orb.jpg";
+
+const HeroScene3D = lazy(() => import("@/components/site/HeroScene3D"));
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nyne Inc — From Idea to Empire, We Handle It All" },
+      { title: "Nyne Inc — One Content & Growth Team" },
       {
         name: "description",
         content:
           "Full-stack content and growth: video editing, design, strategy and automation for brands hiring direct and agencies scaling white-label.",
       },
-      { property: "og:title", content: "Nyne Inc — From Idea to Empire, We Handle It All" },
+      { property: "og:title", content: "Nyne Inc — One Content & Growth Team" },
       {
         property: "og:description",
         content:
@@ -67,31 +68,30 @@ function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden px-6 pt-36 pb-24 lg:px-10 lg:pt-44 lg:pb-32">
-      <Parallax strength={0.35} className="pointer-events-none absolute inset-0">
-        <img
-          src={heroOrb}
-          alt=""
-          width={1600}
-          height={1008}
-          className="ml-auto h-[110%] w-full max-w-[900px] object-cover opacity-70"
-        />
+    <section className="relative min-h-[760px] overflow-hidden px-6 pt-36 pb-24 lg:min-h-[820px] lg:px-10 lg:pt-44 lg:pb-32">
+      <Parallax strength={0.18} className="pointer-events-none absolute inset-y-16 right-[-16%] w-[80%] sm:right-[-8%] lg:right-0 lg:w-[58%]">
+        <ClientOnly fallback={<div className="h-full w-full" />}>
+          <Suspense fallback={null}>
+            <HeroScene3D />
+          </Suspense>
+        </ClientOnly>
       </Parallax>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent" />
+      <div className="pointer-events-none absolute left-[12%] top-44 size-28 animate-ambient-drift rounded-full border border-lilac/15 bg-primary/10 blur-xl" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/10" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-background to-transparent" />
 
       <div className="relative mx-auto w-full max-w-6xl">
-        <Reveal className="max-w-3xl">
+        <Reveal className="max-w-4xl">
           <p className="eyebrow">Full-stack content & growth</p>
-          <h1 className="mt-6 text-[2.6rem] font-bold leading-[1.03] sm:text-6xl lg:text-7xl">
-            From Idea to Empire —<br />
-            <span className="text-gradient">We Handle It All</span>
+          <h1 className="mt-6 text-[2.55rem] font-semibold leading-[0.98] sm:text-6xl lg:text-[4.5rem]">
+            Stop Juggling Freelancers.<br />
+            <span className="text-gradient">Start Working With a Team.</span>
           </h1>
         </Reveal>
-        <Reveal delay={140} className="max-w-xl">
+        <Reveal delay={140} className="max-w-2xl">
           <p className="mt-7 text-lg leading-relaxed text-muted-foreground">
-            Editing, design, strategy and automation under one roof. Nyne Inc is the senior
-            team behind brands publishing daily — and the invisible bench behind agencies
-            scaling without chaos.
+            One partner for editing, design, strategy, and automation — for brands and
+            agencies alike.
           </p>
         </Reveal>
         <Reveal delay={260}>
