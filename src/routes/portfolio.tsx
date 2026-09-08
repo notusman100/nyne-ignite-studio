@@ -21,6 +21,8 @@ export const Route = createFileRoute("/portfolio")({
         property: "og:description",
         content: "Editing, design and automation work delivered for brands and agencies.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Portfolio,

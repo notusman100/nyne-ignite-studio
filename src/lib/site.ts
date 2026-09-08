@@ -252,3 +252,18 @@ export const TEAM = [
   { name: "Team member", role: "Content Strategist", specialty: "Positioning and calendars", initials: "05" },
   { name: "Team member", role: "Automation Engineer", specialty: "Pipelines, CRM and ops", initials: "06" },
 ];
+
+export const LEADERSHIP = [
+  {
+    name: "[CEO Name]",
+    role: "Chief Executive Officer",
+    bio: "[Short bio about the CEO's experience, vision, and role at Nyne Inc.]",
+    initials: "CEO",
+  },
+  {
+    name: "[Director Name]",
+    role: "Director",
+    bio: "[Short bio about the Director's expertise, leadership, and work at Nyne Inc.]",
+    initials: "DIR",
+  },
+];
